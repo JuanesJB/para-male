@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Male ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:         #07030f;
+  --rose:       #e8536b;
+  --rose-light: #ff9ab0;
+  --gold:       #f0c060;
+  --gold-glow:  #ffe090;
+  --cream:      #fdf0e8;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--cream);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ── Grain overlay ───────────────────────── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.35;
+}
+
+/* ── Vignette ────────────────────────────── */
+.vignette {
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.75) 100%);
+  pointer-events: none;
+  z-index: 99;
+}
+
+/* ── Canvas ──────────────────────────────── */
+#bg-canvas {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Petals ──────────────────────────────── */
+.petal {
+  position: fixed;
+  top: -50px;
+  pointer-events: none;
+  z-index: 2;
+  animation: petal-fall linear infinite;
+  opacity: 0;
+}
+.petal::before {
+  content: '';
+  display: block;
+  width: var(--w);
+  height: var(--h);
+  background: radial-gradient(ellipse at 35% 30%, rgba(255,160,180,0.9), rgba(180,40,60,0.5));
+  border-radius: 0 80% 0 80%;
+  transform: rotate(var(--rot));
+}
+@keyframes petal-fall {
+  0%   { top: -50px; transform: translateX(0) rotate(0deg); opacity: 0; }
+  4%   { opacity: 0.85; }
+  95%  { opacity: 0.5; }
+  100% { top: 110vh; transform: translateX(var(--dx)) rotate(var(--spin)); opacity: 0; }
+}
+
+/* ── Intro overlay ───────────────────────── */
+#intro {
+  position: fixed; inset: 0;
+  z-index: 200;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 1.4s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#intro.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+.intro-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 12vw, 6rem);
+  line-height: 1.5;
+  padding: 8px 40px;
+  background: linear-gradient(135deg, #f0c060, #ffe090, #ff9ab0, #f0c060);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s ease-in-out infinite;
+  margin-bottom: 36px;
+}
+.play-btn {
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(240,192,96,.5);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+.play-btn svg { margin-left: 6px; }
+@keyframes pulse-ring {
+  0%,100% { box-shadow: 0 0 0 0 rgba(240,192,96,.4); }
+  50%     { box-shadow: 0 0 0 18px rgba(240,192,96,0); }
+}
+.intro-hint {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: .78rem;
+  letter-spacing: .2em;
+  text-indent: .2em;
+  text-transform: uppercase;
+  color: rgba(253,240,232,.45);
+  animation: hint-pulse 2.5s ease-in-out infinite;
+}
+@keyframes hint-pulse {
+  0%,100% { opacity: .3; }
+  50%     { opacity: 1; }
+}
+
+/* Hidden YouTube iframe */
+#yt-frame {
+  position: fixed;
+  top: -9999px; left: -9999px;
+  width: 1px; height: 1px;
+  pointer-events: none;
+}
+
+/* ── Hero layout ─────────────────────────── */
+.hero {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px 80px;
+  text-align: center;
+}
+
+/* ── Ornament line ───────────────────────── */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 520px;
+  opacity: 0;
+  animation: rise 1.2s cubic-bezier(.22,.68,0,1.2) forwards;
+}
+.orn-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(240,192,96,.5), transparent);
+}
+.orn-gems { color: var(--gold); font-size: 0.7rem; letter-spacing: 6px; }
+
+/* ── Name ────────────────────────────────── */
+.name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  line-height: 1.4;
+  padding: 0 12px;
+  background: linear-gradient(135deg,
+    var(--gold) 0%, var(--gold-glow) 30%,
+    var(--rose-light) 55%, var(--gold-glow) 75%, var(--gold) 100%);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  animation:
+    rise 1.4s cubic-bezier(.22,.68,0,1.2) .2s forwards,
+    shimmer 5s ease-in-out 1.6s infinite;
+}
+@keyframes shimmer {
+  0%,100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ── Heart ───────────────────────────────── */
+.heart-wrap {
+  margin: 4px 0 2px;
+  opacity: 0;
+  animation: rise 1s ease-out 1s forwards;
+}
+.heart-svg {
+  width: 54px; height: 54px;
+  animation: beat 1.3s ease-in-out infinite;
+  filter: drop-shadow(0 0 14px rgba(232,83,107,.9));
+  overflow: visible;
+}
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  14%     { transform: scale(1.28); }
+  28%     { transform: scale(1.0); }
+  42%     { transform: scale(1.16); }
+  56%     { transform: scale(1.0); }
+}
+
+/* ── Message ─────────────────────────────── */
+.message {
+  max-width: 580px;
+  font-size: clamp(1.05rem, 2.8vw, 1.28rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 2;
+  letter-spacing: .03em;
+  color: rgba(253,240,232,.88);
+  margin: 18px auto 0;
+}
+.msg-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.msg-line.visible { opacity: 1; transform: translateY(0); }
+.msg-line.spacer  { height: .5em; opacity: 1; transform: none; }
+
+/* ── Signature ───────────────────────────── */
+.signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.2rem, 7vw, 3.4rem);
+  color: var(--rose-light);
+  margin-top: 28px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .8s ease, transform .8s ease;
+  filter: drop-shadow(0 0 18px rgba(232,83,107,.55));
+}
+.signature.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Shared rise keyframe ────────────────── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Floating ephemera ───────────────────── */
+.ephemeron {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  animation: eph-float linear forwards;
+  will-change: transform, opacity;
+}
+@keyframes eph-float {
+  0%   { opacity: 0; transform: translateY(0) rotate(var(--r0)) scale(.8); }
+  10%  { opacity: var(--peak); }
+  85%  { opacity: calc(var(--peak) * .5); }
+  100% { opacity: 0; transform: translateY(-90px) rotate(var(--r1)) scale(1.1); }
+}
+
+/* ── Center glow ─────────────────────────── */
+.glow-orb {
+  position: fixed;
+  top: 50%; left: 50%;
+  width: 70vmax; height: 70vmax;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(200,50,70,.065) 0%, transparent 65%);
+  animation: orb-breathe 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes orb-breathe {
+  0%,100% { transform: translate(-50%,-50%) scale(1);   opacity: 1; }
+  50%     { transform: translate(-50%,-50%) scale(1.15); opacity: .6; }
+}
+
+/* ── Mobile ──────────────────────────────── */
+@media (max-width: 480px) {
+  .hero { padding: 40px 16px 60px; }
+  .ornament { max-width: 90vw; }
+  .message { font-size: 1rem; line-height: 1.85; }
+  .heart-svg { width: 44px; height: 44px; }
+  .play-btn { width: 88px; height: 88px; }
+}
+</style>
+</head>
+<body>
+
+<iframe id="yt-frame"
+  src="https://www.youtube.com/embed/Xy9heqcKLAI?autoplay=0&enablejsapi=1&loop=1&playlist=Xy9heqcKLAI&controls=0&rel=0&modestbranding=1"
+  allow="autoplay"
+  frameborder="0"></iframe>
+
+<!-- Intro overlay -->
+<div id="intro">
+  <div class="intro-name">Male</div>
+  <div class="play-btn">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+      <path d="M6 4l14 8-14 8V4z" fill="#f0c060"/>
+    </svg>
+  </div>
+  <div class="intro-hint">toca para comenzar</div>
+</div>
+
+<div class="vignette"></div>
+<div class="glow-orb"></div>
+<canvas id="bg-canvas"></canvas>
+
+<div class="hero">
+
+  <div class="ornament" style="animation-delay:.1s">
+    <div class="orn-line"></div>
+    <div class="orn-gems">✦ ✦ ✦</div>
+    <div class="orn-line"></div>
+  </div>
+
+  <div class="name">Male</div>
+
+  <div class="ornament" style="animation-delay:.5s; margin:2px 0 6px">
+    <div class="orn-line"></div>
+    <div class="orn-gems">✦ ✦ ✦</div>
+    <div class="orn-line"></div>
+  </div>
+
+  <div class="heart-wrap">
+    <svg class="heart-svg" viewBox="0 0 100 92" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="hg" cx="40%" cy="35%" r="60%">
+          <stop offset="0%"   stop-color="#ff8fa3"/>
+          <stop offset="100%" stop-color="#c0304a"/>
+        </radialGradient>
+      </defs>
+      <path d="M50 86 C50 86 4 55 4 27 C4 12 17 4 30 4 C39 4 46 8.5 50 16 C54 8.5 61 4 70 4 C83 4 96 12 96 27 C96 55 50 86 50 86Z"
+            fill="url(#hg)" stroke="rgba(255,143,163,.35)" stroke-width="1.5"/>
+      <path d="M26 24 C22 24 18 29 18 35" stroke="rgba(255,255,255,.25)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="message" id="msg"></div>
+
+  <div class="signature" id="sig">Con todo mi amor ♥</div>
+
+</div>
+
+<script>
+/* ── Canvas: stars + sparkles + bokeh ────── */
+const canvas = document.getElementById('bg-canvas');
+const ctx    = canvas.getContext('2d');
+
+function resize() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const stars = Array.from({length: 160}, () => ({
+  x: Math.random(), y: Math.random(),
+  r: .4 + Math.random() * 1.2,
+  phase: Math.random() * Math.PI * 2,
+  spd:   .006 + Math.random() * .018,
+  base:  .08  + Math.random() * .45
+}));
+
+class Sparkle {
+  constructor() { this.init(); }
+  init() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.r = .8 + Math.random() * 2.2;
+    this.a = 0;
+    this.max   = .25 + Math.random() * .65;
+    this.phase = Math.random() * Math.PI * 2;
+    this.spd   = .018 + Math.random() * .028;
+    this.col   = Math.random() > .45 ? '#f0c060' : '#ff8fa3';
+  }
+  tick() {
+    this.phase += this.spd;
+    this.a = (Math.sin(this.phase) * .5 + .5) * this.max;
+    if (this.a < .005 && Math.random() < .008) this.init();
+    ctx.save();
+    ctx.globalAlpha = this.a;
+    ctx.fillStyle   = this.col;
+    ctx.shadowBlur  = 8;
+    ctx.shadowColor = this.col;
+    const s = this.r;
+    ctx.beginPath();
+    ctx.moveTo(this.x, this.y - s*2.2);
+    ctx.lineTo(this.x + s*.55, this.y - s*.55);
+    ctx.lineTo(this.x + s*2.2, this.y);
+    ctx.lineTo(this.x + s*.55, this.y + s*.55);
+    ctx.lineTo(this.x, this.y + s*2.2);
+    ctx.lineTo(this.x - s*.55, this.y + s*.55);
+    ctx.lineTo(this.x - s*2.2, this.y);
+    ctx.lineTo(this.x - s*.55, this.y - s*.55);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+class Blob {
+  constructor() { this.init(); }
+  init() {
+    this.x   = Math.random() * canvas.width;
+    this.y   = canvas.height + 100 + Math.random() * 200;
+    this.r   = 60 + Math.random() * 140;
+    this.vy  = -.15 - Math.random() * .25;
+    this.vx  = (Math.random() - .5) * .3;
+    this.a   = 0;
+    this.max = .06 + Math.random() * .1;
+    this.col = Math.random() > .5
+      ? `rgba(232,83,107,${this.max})`
+      : `rgba(240,192,96,${this.max})`;
+    this.fade = 'in';
+  }
+  tick() {
+    this.y += this.vy; this.x += this.vx;
+    if (this.fade === 'in')  { this.a = Math.min(this.a + .0008, this.max); if (this.a >= this.max) this.fade = 'hold'; }
+    if (this.fade === 'hold'){ if (this.y < canvas.height * .2) this.fade = 'out'; }
+    if (this.fade === 'out') { this.a = Math.max(this.a - .0012, 0); if (this.a <= 0) this.init(); }
+    const g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.r);
+    g.addColorStop(0, this.col); g.addColorStop(1, 'transparent');
+    ctx.save(); ctx.globalAlpha = 1; ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  }
+}
+
+const sparkles = Array.from({length: 90}, () => new Sparkle());
+const blobs    = Array.from({length: 8},  () => {
+  const b = new Blob();
+  b.y = Math.random() * canvas.height;
+  b.a = b.max * Math.random();
+  b.fade = 'hold';
+  return b;
+});
+
+(function frame() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    s.phase += s.spd;
+    ctx.globalAlpha = (Math.sin(s.phase) * .4 + .6) * s.base;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI*2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  blobs.forEach(b => b.tick());
+  sparkles.forEach(s => s.tick());
+  requestAnimationFrame(frame);
+})();
+
+/* ── Rose petals ─────────────────────────── */
+for (let i = 0; i < 28; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  const w = 11 + Math.random() * 14;
+  p.style.cssText = `
+    left: ${Math.random() * 110 - 5}%;
+    --w: ${w}px; --h: ${w * (1.2 + Math.random() * .5)}px;
+    --rot: ${Math.random() * 360}deg;
+    --dx: ${(Math.random() - .5) * 220}px;
+    --spin: ${(Math.random() - .5) * 720}deg;
+    animation-duration: ${7 + Math.random() * 9}s;
+    animation-delay: ${Math.random() * 12}s;
+    filter: hue-rotate(${(Math.random() - .5) * 30}deg);
+  `;
+  document.body.appendChild(p);
+}
+
+/* ── Floating ephemera ───────────────────── */
+const EPHS = ['♪','♫','♬','✨','⭐','✦','❋'];
+function spawnEph() {
+  const el = document.createElement('div');
+  el.className   = 'ephemeron';
+  el.textContent = EPHS[Math.floor(Math.random() * EPHS.length)];
+  const peak = .15 + Math.random() * .35;
+  const dur  = 4000 + Math.random() * 4000;
+  el.style.cssText = `
+    left: ${5 + Math.random() * 90}%;
+    bottom: ${8 + Math.random() * 55}%;
+    color: ${Math.random() > .5 ? '#f0c060' : '#ff9ab0'};
+    font-size: ${.75 + Math.random() * .9}rem;
+    --peak: ${peak};
+    --r0: ${(Math.random()-.5)*20}deg;
+    --r1: ${(Math.random()-.5)*40}deg;
+    animation-duration: ${dur}ms;
+  `;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), dur + 200);
+}
+spawnEph();
+setInterval(spawnEph, 1100);
+
+/* ── Poem lines ──────────────────────────── */
+const lines = [
+  "Me gusta cómo me miras,",
+  "con esos ojos que dicen más de lo que crees.",
+  "",
+  "Me gusta que te ríes así, de verdad, sin filtro,",
+  "y no puedo evitar sonreír también.",
+  "",
+  "Me gustas porque notas las cosas pequeñas,",
+  "las que la mayoría no ve.",
+  "Porque te importa, y se nota,",
+  "no lo dices con palabras,",
+  "sino con los detalles que nadie más tendría en cuenta.",
+  "",
+  "Hay algo en tu sonrisa que me desarma cada vez.",
+  "No sé si es la forma en que aparece,",
+  "o lo que trae con ella,",
+  "pero algo dentro de mí se queda quieto cuando te veo reír.",
+  "",
+  "No sé bien qué tienes, Male,",
+  "pero haces que todo se sienta más liviano.",
+  "Que las cosas importen menos y vos importes más.",
+  "",
+  "Me gustas en lo simple, en lo que no planeas,",
+  "en esa versión tuya que no sabe que es la mejor.",
+  "",
+  "Y no necesito entender por qué.",
+  "Solo sé que cuando estás cerca, me dan ganas de quedarme.",
+  "",
+  "Me gusta que lo estemos haciendo así,",
+  "sin apuro, sin guión.",
+  "Con el corazón, paso a paso,",
+  "sin saber bien a dónde vamos,",
+  "pero sin querer ir a otro lado."
+];
+
+const msgEl   = document.getElementById('msg');
+const sig     = document.getElementById('sig');
+const lineEls = [];
+let   t       = 0;
+
+lines.forEach(line => {
+  if (line === '') {
+    const sp = document.createElement('span');
+    sp.className = 'msg-line spacer';
+    msgEl.appendChild(sp);
+    return;
+  }
+  const el = document.createElement('span');
+  el.className   = 'msg-line';
+  el.textContent = line;
+  msgEl.appendChild(el);
+  lineEls.push({ el, t });
+  t += 600;
+});
+
+/* ── Intro: click starts music + poem ───── */
+const intro   = document.getElementById('intro');
+const ytFrame = document.getElementById('yt-frame');
+
+function startExperience() {
+  // iframe already loaded — just send play command
+  ytFrame.contentWindow.postMessage(
+    '{"event":"command","func":"playVideo","args":""}', '*'
+  );
+
+  // Fade out intro
+  intro.classList.add('hide');
+  setTimeout(() => intro.remove(), 1500);
+
+  // Reveal poem lines one by one
+  lineEls.forEach(({ el, t: delay }) => {
+    setTimeout(() => el.classList.add('visible'), 800 + delay);
+  });
+  setTimeout(() => sig.classList.add('visible'), 800 + t + 400);
+}
+
+intro.addEventListener('click',      startExperience, { once: true });
+intro.addEventListener('touchstart', startExperience, { once: true, passive: true });
+</script>
+</body>
+</html>
